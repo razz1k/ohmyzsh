@@ -6,32 +6,44 @@
 #
 #  curl --url 'https://lenta.selmash.keenetic.link/json/si' \
 #    -H 'Content-Type: application/json; charset=UTF-8' \
-#    --data-raw '{"on":true}'
+#    --data-raw '{"on":false}'
+#
+#  curl --url 'https://lenta.selmash.keenetic.link/json/si' \
+#    -H 'Content-Type: application/json; charset=UTF-8' \
+#    --data-raw '{"bri":200}'
+#
+#  curl --url 'https://lenta.selmash.keenetic.link/json/si' \
+#    -H 'Content-Type: application/json; charset=UTF-8' \
+#    --data-raw '{"bri":80}'
+#
+
 
 AcerLED() {
-  local url headers brightnes
+  local url='https://lenta.selmash.keenetic.link/json/si'
+  local headers='Content-Type: application/json; charset=UTF-8'
+  local arg=$1
 
-  brightnes=$1
-  url='https://lenta.selmash.keenetic.link/json/si'
-  headers='Content-Type: application/json; charset=UTF-8'
-
-  function getState() {
-    curl -s $url -H $headers --data-raw '{"v":true}' | jq '.state.on' | grep -q 'true'
+  req() {
+    curl -s "$url" -H "$headers" --data-raw "$1"
   }
 
-  case $brightnes in
+  getState() {
+    req '{"v":true}' | jq -e '.state.on' >/dev/null
+  }
+
+  case $arg in
     info)
-      curl -s $url -H $headers --data-raw '{"v":true}' | jq '.state | {on, bri}'
+      req '{"v":true}' | jq '.state | {on, bri}'
       ;;
     '')
       if getState; then
-        curl -s $url -H $headers --data-raw '{"on":false}' > /dev/null
+        req '{"on":false}' >/dev/null
       else
-        curl -s $url -H $headers --data-raw '{"on":true}' > /dev/null
+        req '{"on":true}' >/dev/null
       fi
       ;;
     *)
-      curl -s $url -H $headers --data-raw "{\"bri\":$brightnes}" > /dev/null
+      req "{\"bri\":$arg}" >/dev/null
       ;;
   esac
 }
