@@ -1,30 +1,34 @@
 #!/usr/bin/zsh
 #
-#  curl --url 'https://lenta.selmash.keenetic.link/json/si' \
+#  curl --url 'https://wled.razz1k.com/json/si' \
+#    -u 'ывыв:1111' \
 #    -H 'Content-Type: application/json; charset=UTF-8' \
 #    --data-raw '{"on":true}'
 #
-#  curl --url 'https://lenta.selmash.keenetic.link/json/si' \
+#  curl --url 'https://wled.razz1k.com/json/si' \
+#    -u 'ывыв:1111' \
 #    -H 'Content-Type: application/json; charset=UTF-8' \
 #    --data-raw '{"on":false}'
 #
-#  curl --url 'https://lenta.selmash.keenetic.link/json/si' \
+#  curl --url 'https://wled.razz1k.com/json/si' \
+#    -u 'ывыв:1111' \
 #    -H 'Content-Type: application/json; charset=UTF-8' \
 #    --data-raw '{"bri":200}'
 #
-#  curl --url 'https://lenta.selmash.keenetic.link/json/si' \
+#  curl --url 'https://wled.razz1k.com/json/si' \
+#    -u 'ывыв:1111' \
 #    -H 'Content-Type: application/json; charset=UTF-8' \
 #    --data-raw '{"bri":80}'
 #
 
-
 AcerLED() {
-  local url='https://lenta.selmash.keenetic.link/json/si'
+  local url='https://wled.razz1k.com/json/si'
   local headers='Content-Type: application/json; charset=UTF-8'
+  local auth="$AUTH_WLED"
   local arg=$1
 
   req() {
-    curl -s "$url" -H "$headers" --data-raw "$1"
+    curl -s -u "$auth" "$url" -H "$headers" --data-raw "$1"
   }
 
   getState() {
