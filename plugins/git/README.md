@@ -18,6 +18,8 @@ plugins=(... git)
 | `g`                    | `git`                                                                                                                           |
 | `ga`                   | `git add`                                                                                                                       |
 | `gaa`                  | `git add --all`                                                                                                                 |
+| `gan`                  | `git add --intent-to-add`                                                                                                       |
+| `ganpa`                | `git add --intent-to-add . && git add --patch`                                                                                  |
 | `gapa`                 | `git add --patch`                                                                                                               |
 | `gau`                  | `git add --update`                                                                                                              |
 | `gav`                  | `git add --verbose`                                                                                                             |
@@ -177,6 +179,7 @@ plugins=(... git)
 | `grhh`                 | `git reset --hard`                                                                                                              |
 | `grhk`                 | `git reset --keep`                                                                                                              |
 | `grhs`                 | `git reset --soft`                                                                                                              |
+| `grpa`                 | `git reset --patch`                                                                                                             |
 | `gpristine`            | `git reset --hard && git clean --force -dfx`                                                                                    |
 | `gwipe`                | `git reset --hard && git clean --force -df`                                                                                     |
 | `groh`                 | `git reset origin/$(git_current_branch) --hard`                                                                                 |
